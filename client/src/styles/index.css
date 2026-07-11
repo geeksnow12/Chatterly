@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f4f6fb;
+    color: #111827;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 2px; }
+  .dark ::-webkit-scrollbar-thumb { background: #2e3352; }
+}
+
+@layer components {
+  .chat-bubble-sent {
+    @apply bg-primary text-white rounded-2xl rounded-br-sm px-4 py-2 max-w-xs lg:max-w-md break-words text-sm;
+  }
+
+  .chat-bubble-received {
+    @apply bg-white dark:bg-dark-elevated text-gray-800 dark:text-gray-100 rounded-2xl rounded-bl-sm px-4 py-2 max-w-xs lg:max-w-md break-words text-sm shadow-sm;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-3 rounded-xl cursor-pointer transition-all duration-150 hover:bg-gray-100 dark:hover:bg-dark-elevated;
+  }
+
+  .sidebar-item-active {
+    @apply bg-primary/10 dark:bg-primary/20 border border-primary/20;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-dark-border bg-white dark:bg-dark-elevated text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all text-sm;
+  }
+
+  .btn-primary {
+    @apply bg-primary hover:bg-primary-hover text-white font-semibold py-3 px-6 rounded-xl transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed text-sm;
+  }
+
+  .status-dot {
+    @apply w-2.5 h-2.5 rounded-full border-2 border-white dark:border-dark-surface;
+  }
+}
